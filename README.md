@@ -1,7 +1,7 @@
-⚖️ Legal-RAG: 문맥 인식 기반 법률 서면/판결문 QA 시스템
+#⚖️ Legal-RAG: 문맥 인식 기반 법률 서면/판결문 QA 시스템
 본 프로젝트는 단순 키워드 검색의 한계를 넘어, 사용자의 복합적인 질의를 법률적 맥락으로 해석하고 최적의 근거(판결문, 준비서면)를 탐색하여 신뢰할 수 있는 답변을 생성하는 한국어 특화 법률 RAG(Retrieval-Augmented Generation) 파이프라인입니다.
 
-📌 1. 문제 정의 (Problem Definition)
+##📌 1. 문제 정의 (Problem Definition)
 기존의 법률 검색 시스템은 다음과 같은 구조적 한계를 가집니다.
 
 BM25 (키워드 기반): 단어 빈도 중심 검색으로 인해 "돈 안 갚는 사람"과 같은 추상적/일상적 표현의 법률적 의미를 반영하지 못함.
@@ -10,7 +10,7 @@ BM25 (키워드 기반): 단어 빈도 중심 검색으로 인해 "돈 안 갚�
 
 복합 질의 처리 미흡: 하나의 질문에 여러 쟁점(폭행 + 합의금 + 양형)이 섞인 경우 검색 정확도가 급격히 하락함.
 
-🛠️ 2. 제안 방법 (Proposed Methodology)
+##🛠️ 2. 제안 방법 (Proposed Methodology)
 🏗️ 시스템 아키텍처 및 파이프라인
 사용 모델: nocturne23/gemma-3-12b-it-Q4_K_M-GGUF (Quantized)
 
@@ -49,7 +49,7 @@ STEP 5. 근거 기반 QA 생성 (Grounded Generation)
 
 Hallucination 방지: 엄격한 부정 제약(근거 없는 내용 생성 금지) 및 답변 내 출처 명시 강제.
 
-💻 3. 주요 기술 스택 (Tech Stack)
+##💻 3. 주요 기술 스택 (Tech Stack)
 Language: Python
 
 Framework: Streamlit (UI), LangChain/LlamaIndex
@@ -58,7 +58,7 @@ Database: Elasticsearch (Vector Search & Boosting)
 
 Model: Gemma-3-12b-it (LLM), KURE-v1 / multilingual-e5-base (Embedding)
 
-📈 4. 기대 효과
+##📈 4. 기대 효과
 신뢰성 확보: 법리적 해석이 담긴 섹션을 우선 노출함으로써 LLM의 답변 정확도 향상.
 
 사용자 친화적: 일상 언어를 전문 용어로 자동 변환하여 법률 전문가와 일반인 모두 사용 가능.

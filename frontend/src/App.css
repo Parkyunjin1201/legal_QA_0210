@@ -1,0 +1,156 @@
+/* 1. 전체 레이아웃: 화면 꽉 채우기 & 스크롤 방지 */
+.container {
+  display: flex;
+  height: 100vh; /* 화면 전체 높이 사용 */
+  width: 100vw;  /* 화면 전체 너비 사용 */
+  font-family: 'Noto Sans KR', sans-serif;
+  overflow: hidden; /* 전체 화면 스크롤 제거 (내부 스크롤만 허용) */
+}
+
+/* 2. 왼쪽 사이드바: 고정 너비 & 줄어들지 않음 */
+.sidebar {
+  width: 280px; /* 너비 고정 */
+  min-width: 280px; /* 창이 줄어도 이보다 작아지지 않음 */
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-right: 1px solid #dee2e6;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* 내용이 많으면 사이드바만 스크롤 */
+  box-sizing: border-box; /* 패딩 포함 너비 계산 */
+}
+
+/* 입력 그룹 스타일 */
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 0.9em; }
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box; /* 삐져나감 방지 */
+}
+.input-group button, .action-group button {
+  width: 100%; padding: 10px; cursor: pointer;
+  background-color: #007bff; color: white; border: none; border-radius: 4px;
+  transition: background 0.2s; /* 부드러운 효과 */
+}
+.input-group button:hover, .action-group button:hover { background-color: #0056b3; }
+.input-group button.btn-success { background-color: #28a745; }
+.input-group button:disabled, .action-group button:disabled { background-color: #ccc; cursor: not-allowed; }
+
+/* 3. 오른쪽 채팅 영역: 남은 공간 모두 차지 */
+.chat-area {
+  flex: 1; /* 남은 공간을 꽉 채움 (핵심!) */
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  min-width: 0; /* 플렉스 박스 내에서 내용이 넘쳐도 레이아웃 깨짐 방지 */
+}
+
+.chat-area header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  color: #1E3A8A;
+  flex-shrink: 0; /* 헤더 크기 고정 */
+}
+
+/* 4. 메시지 리스트: 채팅 내용만 스크롤 */
+.message-list {
+  flex: 1; /* 헤더와 입력창 제외한 나머지 공간 차지 */
+  padding: 20px;
+  overflow-y: auto; /* 세로 스크롤 자동 생성 */
+  background-color: #f1f3f5;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* 메시지 사이 간격 */
+}
+
+/* 메시지 말풍선 스타일 */
+.message {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+.message.user { align-items: flex-end; }
+.message.assistant { align-items: flex-start; }
+
+.bubble {
+  max-width: 70%; /* 말풍선 최대 너비 제한 */
+  padding: 12px 18px;
+  border-radius: 12px;
+  line-height: 1.6;
+  font-size: 0.95em;
+  word-break: break-word; /* 긴 단어 줄바꿈 (레이아웃 깨짐 방지) */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.user .bubble { background-color: #007bff; color: white; border-bottom-right-radius: 2px; }
+.assistant .bubble { background-color: white; border: 1px solid #ddd; border-bottom-left-radius: 2px; }
+
+/* 로그 및 근거 자료 스타일 */
+.extra-info {
+  margin-top: 8px;
+  max-width: 85%;
+  font-size: 0.85em;
+}
+.log-box {
+  background: #2d2d2d; color: #00ff00; padding: 12px;
+  border-radius: 6px; font-family: 'Consolas', monospace; margin-top: 5px;
+  white-space: pre-wrap; /* 줄바꿈 보존 */
+  line-height: 1.4;
+}
+.evidence-box {
+  margin-top: 10px;
+  background: #eef2ff; padding: 12px; border-radius: 6px;
+  border: 1px solid #d0d7de;
+}
+.doc-card {
+  background: white; padding: 10px; margin-top: 8px;
+  border: 1px solid #cfd8dc; border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+
+/* 5. 하단 입력창: 바닥에 고정 */
+.input-area {
+  padding: 20px;
+  background: white;
+  border-top: 1px solid #ddd;
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0; /* 크기 고정 */
+}
+.input-area input {
+  flex: 1; /* 버튼 제외 나머지 공간 차지 */
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+}
+.input-area input:focus { outline: 2px solid #007bff; border-color: transparent; }
+.input-area button {
+  padding: 0 24px;
+  background: #1E3A8A; color: white; border: none; border-radius: 4px;
+  font-weight: bold; cursor: pointer;
+  transition: background 0.2s;
+}
+.input-area button:hover { background: #162c6b; }
+.input-area button:disabled { background: #ccc; cursor: default; }
+
+/* 6. 모바일 반응형 (화면이 너무 좁을 때) */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column; /* 세로 배치로 변경 */
+  }
+  .sidebar {
+    width: 100%; /* 너비 꽉 채우기 */
+    height: auto;
+    max-height: 200px; /* 높이 제한 */
+    border-right: none;
+    border-bottom: 1px solid #dee2e6;
+  }
+  .chat-area {
+    height: 100%;
+  }
+}
